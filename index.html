@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI/AX 엔지니어 정재원 | 자기소개</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --accent-color: #10b981;
+            --text-dark: #1f2937;
+            --text-light: #4b5563;
+            --bg-light: #f9fafb;
+            --bg-card: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.7;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: var(--bg-light);
+            clip-path: polygon(0 100%, 100% 100%, 100% 0);
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .profile-img-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            border: 4px solid white;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            background-color: white;
+        }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        header p.subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+            margin-bottom: 25px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(255,255,255,0.2);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            position: relative;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .about-card {
+            background-color: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 50px;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .intro-text {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .grid-hobbies {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-hobbies {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hobby-card {
+            background-color: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+        }
+
+        .hobby-img-wrapper {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            background-color: #eaecef;
+        }
+
+        .hobby-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hobby-content {
+            padding: 25px;
+        }
+
+        .hobby-tag {
+            display: inline-block;
+            background-color: #eff6ff;
+            color: var(--secondary-color);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .hobby-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .hobby-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .vision-section {
+            background-color: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 50px;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .vision-flex {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .vision-flex {
+                flex-direction: column-reverse;
+            }
+        }
+
+        .vision-text {
+            flex: 1.2;
+        }
+
+        .vision-img-wrapper {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .vision-img-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .vision-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .vision-list li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .vision-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 18px;
+            height: 18px;
+            background-color: #10b981;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #9ca3af;
+            font-size: 0.9rem;
+            border-top: 1px solid #e5e7eb;
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="profile-img-container">
+                <!-- 로컬 images 폴더의 메인 캐리커처 매칭 -->
+                <img src="images/user-jaewon-main.png" alt="정재원 캐릭터">
+            </div>
+            <h1>정재원 (Jeong Jae-won)</h1>
+            <p class="subtitle">AI / AX 엔지니어 취업연계 과정 교육생</p>
+            <span class="badge">한국폴리텍대학 광명융합기술교육원 데이터분석과</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="about-card">
+            <h2 class="section-title">자기 소개 (About Me)</h2>
+            <p class="intro-text">
+                안녕하세요! 복잡한 부품들을 견고하게 조립해 나가는 즐거움과, 지치지 않고 페이스를 유지하며 끝까지 달리는 조깅의 열정을 가슴에 품고 공부하고 있는 <strong>정재원</strong>입니다.<br>
+                현재 광명시 AI/AX 인재양성 과정에 참가하여 챗GPT, 클로드 등 생성형 AI를 실무에 도입하고, 데이터 가치를 극대화할 수 있는 비즈니스 자동화 전문가로 성장하고 있습니다.
+            </p>
+        </section>
+
+        <section style="margin-bottom: 50px;">
+            <h2 class="section-title">나의 취미 생활 (My Hobbies)</h2>
+            <div class="grid-hobbies">
+                <!-- Hobby 1: Jogging -->
+                <div class="hobby-card">
+                    <div class="hobby-img-wrapper">
+                        <!-- 로컬 images 폴더의 조깅 캐릭터 매칭 -->
+                        <img src="images/user-jaewon-jogging.png" alt="조깅하는 정재원">
+                    </div>
+                    <div class="hobby-content">
+                        <span class="hobby-tag">Persistence</span>
+                        <h3>꾸준한 페이스로 달리는 '조깅'</h3>
+                        <p>매일의 조깅은 지치지 않는 학습 체력의 원천입니다. 긴 여정인 AI/AX 분석 프로세스를 포기하지 않고 목적지까지 올곧게 완주해 내는 든든한 에너지 페이스메이커 역할을 합니다.</p>
+                    </div>
+                </div>
+
+                <!-- Hobby 2: Assembly -->
+                <div class="hobby-card">
+                    <div class="hobby-img-wrapper">
+                        <!-- 로컬 images 폴더의 조립 캐릭터 매칭 -->
+                        <img src="images/user-jaewon-assembly.png" alt="조립하는 정재원">
+                    </div>
+                    <div class="hobby-content">
+                        <span class="hobby-tag">Precision</span>
+                        <h3>하나하나 맞춰가는 '정밀 조립'</h3>
+                        <p>작고 흩어진 부품들을 결합해 하나의 거대한 설계도를 완성하는 취미입니다. 이는 수많은 API와 데이터베이스, 알고리즘을 최적의 형태로 설계하는 AX 구현 방식과 밀접하게 맞닿아 있습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="vision-section">
+            <h2 class="section-title">수업을 향한 나의 포부</h2>
+            <div class="vision-flex">
+                <div class="vision-text">
+                    <p style="font-size: 1.1rem; color: var(--text-dark); margin-bottom: 15px; font-weight: 600;">
+                        "노드 하나, 코드 한 줄을 완벽히 조립하고, 끝까지 완주하겠습니다!"
+                    </p>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">
+                        단순히 수동적인 AI 도구 사용자가 되는 데 안주하지 않겠습니다. 정교한 설계 지능과 포기하지 않는 끈기를 결합해 기업의 실무 난제를 해결하는 진짜 AI/AX 엔지니어가 되겠습니다.
+                    </p>
+                    <ul class="vision-list">
+                        <li><strong>실전 프로젝트 성공:</strong> 2개월간 진행되는 현업 연계 프로젝트를 성공적으로 이끌겠습니다.</li>
+                        <li><strong>풀스택 AX 경험 획득:</strong> 데이터 수집, 파이썬 분석, AI Agent 및 프론트엔드 배포까지 탄탄하게 완수하겠습니다.</li>
+                        <li><strong>신뢰받는 협업 리더:</strong> 동료들과 조화롭게 소통하며 팀 전체의 시너지를 극대화하는 페이스메이커가 되겠습니다.</li>
+                    </ul>
+                </div>
+                <div class="vision-img-wrapper">
+                    <!-- 로컬 images 폴더의 비전 이미지 매칭 -->
+                    <img src="images/user-jaewon-vision.png" alt="수업 포부 비전">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 정재원. All Rights Reserved. | AI / AX 엔지니어 포트폴리오</p>
+    </footer>
+
+</body>
+</html>
